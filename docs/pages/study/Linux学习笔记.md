@@ -70,6 +70,20 @@
 
 1. 通过 curl 安装
 
+### 1.4. WIN11 安装 WSL 方法
+
+1. 通过 MicrosoftStore 安装 Windows Subsystem for Linux 并选中一个 Linux 的 wsl 发行版进行安装
+
+    ![图 1](../images/2023-04-13_10.png)  
+
+2. 此时直接打开 wsl 系统会出现 `WslRegisterDistribution failed with error: 0x80370114` 错误，需要通过搜索打开 Windows 功能，开启 `Hyper-V` 和 `适用于 Linux 的 Windows 子系统` 两个功能，然后重启
+
+    ![图 2](../images/2023-04-13_48.png)  
+
+3. 打开 wsl, 首次进入需要配置用户名和密码，然后按需配置 ssh 即可使用
+
+    ![图 3](../images/2023-04-13_45.png)  
+
 ## 2. 概念
 
 1. BASH（Bourne Again SHell）：bash 是最初 Unix 上由 Steve Bourne 写成 shell 程序 sh 的增强版

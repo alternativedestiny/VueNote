@@ -184,7 +184,7 @@ Git 分区：工作区—暂存区—Git 仓库
     git remote set-url origin 地址
     ```
 
-### 4. 老瓶装新酒（新设备在已有项目的基础上继续更新）
+### 3.4. 老瓶装新酒（新设备在已有项目的基础上继续更新）
 
 1. 克隆项目到本地，在目标文件下
 
@@ -194,12 +194,29 @@ Git 分区：工作区—暂存区—Git 仓库
 
 2. 在 git 配置好的情况下直接使用即可
 
-### 5. gitignore 文件配置
+### 3.5. gitignore 文件配置
 
 1. 忽略目录下的全部内容：folder/*
 2. 忽略文件类型：*.csv
 3. 反选模式：!
+4. gitignore 不生效问题：
 
-## 6. 参考资料
+    > .gitignore 只能忽略那些原来没有被 track 的文件，如果某些文件已经被纳入了版本管理中，则修改 .gitignore 是无效的。可以通过下面的方式重置
+
+    ```bash
+    git rm -r --cached .
+    git add .
+    git commit -m 'update .gitignore'
+    ```
+
+5. 定义全局 .gitignore: 先在 `C:\Users\用户名` 目录下创建 .gitignore 文件，然后执行下面的命令：
+
+    ```bash
+    git config --global core.excludesfile ~/.gitignore
+    ```
+
+6. 参考 [.gitignore 文件设置规则及全局配置🔗](https://blog.csdn.net/qq_35077107/article/details/111319351)
+
+## 4. 参考资料
 
 1. [动图展示 10 大 Git 命令🔗](https://mp.weixin.qq.com/s?__biz=MzA4MjEyNTA5Mw==&mid=2652570879&idx=1&sn=e7d65d4be44df0af89465b44444896e9&chksm=84652cb5b312a5a3c2f4975795186fc04ff0af0fb73a016ea57d6a8f58b240d3b1256bfd3ffc&scene=126&sessionid=1587521838&key=50dc6060d6f362f2d218b9abe9c2b86b097bcf1333bb1dc6b0cad6af7642e5b230e70852bacc9b72e3db7f80c1636254a3dcb95f648610988a60feab67966c1a7582174d7f4b21196cb88257089a1e27&ascene=1&uin=MjU5MzIwMTIyNQ%3D%3D&devicetype=Windows+10&version=62080079&lang=zh_CN&exportkey=A0F%2F1RksbRl8KXR9O6MO1N8%3D&pass_ticket=k354jbPubdXVTpTDIcxr3NXQcDGVIDj5J2Q2xxveWNk%2BP%2FFwCyAG9QcMLJE8hy4d)

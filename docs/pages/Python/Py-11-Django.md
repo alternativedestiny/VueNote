@@ -1,4 +1,4 @@
-# 11. Django
+# 11. Django-基于 Python 的 Web 框架
 
 ## 1. 创建项目
 
@@ -726,7 +726,7 @@
 
    2. 前端中需要用 ajax 获取数据
 
-### 7.5. 跨域问题解决
+### 7.5. 跨域问题解决（开放接口）
 
 1. 要释放 django 的外部接口的话需要解决跨域问题，首先安装第三方库
 
@@ -739,13 +739,14 @@
     ```python
     # 添加安装好的包
     INSTALLED_APPS = [
-        '...',
-        'corsheaders'
+        '...',  # Django 项目的其他应用
+        'corsheaders'   # 增加 corsheaders 应用
     ]
 
     # 添加中间件
     MIDDLEWARE = [
         '...',
+        # 增加 corsheaders 中间件
         'corsheaders.middleware.CorsMiddleware',
         'django.middleware.common.CommonMiddleware'
     ]
@@ -753,11 +754,13 @@
     # 在末尾加入下面的内容
     CORS_ALLOW_CREDENTIALS = True
     CORS_ORIGIN_ALLOW_ALL = True
+    # 允许的接口 IP
     CORS_ORIGIN_WHITELIST = (
         "http://localhost:8000",
         "http://127.0.0.1:8000"
     )
 
+    # 允许的接口函数
     CORS_ALLOW_METHODS = (
         'DELETE',
         'GET',

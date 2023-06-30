@@ -50,6 +50,7 @@
     docker run -it --name ubuntu1 ubuntu:18.04 /bin/bash
 
     # 进入已创建好的容器
+    docker exec -it CONTAINER_ID /bin/bash
     ```
 
 3. 常用命令
@@ -82,3 +83,31 @@
     # 将容器 id 放入自启动，可以同时放多个容器 id
     docker update --restart=always 容器 id
     ```
+
+6. 文件拷贝
+
+    ```bash
+    # 从本地拷贝到容器
+    docker cp file_path CONTAINER_ID:path
+    # 从容器拷贝到本地
+    docker cp CONTAINER_ID:path file_path
+    ```
+
+### 2.3. docker 安装 python 环境
+
+1. 下拉 python 环境
+
+    ```bash
+    docker pull python:3.10.11
+    ```
+
+    ![图 1](../images/2023-06-06_36.png)  
+
+2. 生成容器并进入
+
+    ```bash
+    # 生成 py310 容器并进入
+    docker run -it --name py310 python:3.10.11 /bin/bash
+    ```
+
+### 2.4. 容器打包成镜像

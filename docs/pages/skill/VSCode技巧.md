@@ -9,6 +9,8 @@
 
 ## 2. 插件
 
+### 2.1. 使用插件列表
+
 | 插件                                 | ID                                  | 功能                                            | 推荐指数 |
 | ------------------------------------ | ----------------------------------- | ----------------------------------------------- | -------- |
 | Auto Complete Tag                    | formulahendry.auto-complete-tag     | 配合上面 Auto Close Tag 的使用                  | `前端`   |
@@ -35,12 +37,21 @@
 | Pangu Markdown                       | xlthu.Pangu-Markdown                | 自动修改 markdown 中的空格和标点                | `推荐`   |
 | Path Autocomplete                    |                                     | 路径自动补全                                    | `一般`   |
 | Project Manager                      |                                     | 项目管理                                        | `必备`   |
+| Remote-SSH                           | ms-vscode-remote.remote-ssh         | ssh 工具                                        | `推荐`   |
 | SandDance for VSCode                 |                                     | 数据可视化工具                                  | `体验`   |
 | Seti-icons                           | qinjia.seti-icons                   | 图标美化插件                                    | `体验`   |
 | SFTP                                 | Natizyskunk.sftp                    | 远程同步工具                                    | `推荐`   |
-| Remote-SSH                           | ms-vscode-remote.remote-ssh         | ssh 工具                                        | `推荐`   |
 
-### 2.1. Remote-SSH 配置
+### 2.2. C/C++ 配置
+
+1. 格式化配置
+
+    ```json
+    // 基于Google样式, Tab宽度4, 大括号另起一行, 
+    {BasedOnStyle: Google, TabWidth: 4, BreakBeforeBraces: Allman, IndentCaseLabels: false, ColumnLimit: 0, IndentWidth: 4}
+    ```
+
+### 2.3. Remote-SSH 配置
 
 1. 远程服务器配置
 
@@ -71,7 +82,7 @@
       ssh-copy-id root@192.168.1.1
       ```
 
-### 2.2. SFTP 插件使用方法
+### 2.4. SFTP 插件使用方法
 
 1. 安装
 
@@ -88,12 +99,12 @@
         "port": 22,     // 端口号
         "username": "用户名",
         "password": "密码",
-        "context": "本地路径，不设置的话就是当前目录",  // 可以不配
+        "context": "本地路径，不设置的话就是当前目录",
         "remotePath": "远程路径，从/home/开始",
-        "uploadOnSave": true,   // 保存后自动上传，可以不配
-        "connectTimeout":50000, // 可以不配
-        "useTempFile": false,   // 可以不配
-        "openSsh": false    // 可以不配
+        "uploadOnSave": true,   // 保存后自动上传
+        "connectTimeout":50000,
+        "useTempFile": false,
+        "openSsh": false
     }
     ```
 

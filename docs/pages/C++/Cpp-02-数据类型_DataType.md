@@ -109,6 +109,16 @@
     long labs(long n);
     ```
 
+5. 三元操作符 ?:
+
+    ```cpp
+    // 条件表达式 ? 表达式 1 : 表达式 2;
+    // 满足条件时执行执行表达式 1，不满足时执行表达式 2；
+
+    int x = 1;
+    x = x > 0 ? x + 1 : x - 1;  // 2
+    ```
+
 ### 1.3. 位操作&逻辑运算
 
 ### 1.4. 枚举 ENUM
@@ -148,7 +158,7 @@ int num[] = {1, 2, 3};
 int num[3] = {1, 2, 3};
 float temperature[10];
 
-sizeof(num)/sizeof(num[0]);  //数组长度
+sizeof(num)/sizeof(num[0]);  // 数组长度
 
 // 字符串数组
 char *str_list[] = {"abc", "def"};
@@ -184,9 +194,33 @@ cout << str_list[0] << endl;    // abc
 
 ### 2.3. 计算
 
+1. 生成数组的全部排列组合形式
+
+    ```cpp
+    #include <algorithm>
+    #include <iostream>
+    using namespace std;
+
+    int main()
+    {
+        int arr[] = {1, 2, 3};
+        int n = sizeof(arr) / sizeof(arr[0]);
+        // sort(arr, arr+n);
+        cout << "所有排列组合：\n";
+        do
+        {
+            for (int i = 0; i < n; i++)
+                cout << arr[i] << " ";
+            cout << endl;
+        } while (next_permutation(arr, arr + n));
+        return 0;
+    }
+
+    ```
+
 ## 3. Array
 
-1. array(c++11 新增）：与数组一样，array 对象的长度也是固定的，也是用栈（静态内存分配），而不是自由存储区，因此其效率与数组相同，但更方便，更安全。
+1. array(c++11)：与数组一样，array 对象的长度也是固定的，也是用栈（静态内存分配），而不是自由存储区，因此其效率与数组相同，但更方便，更安全。
 2. 创建 array: `array<typeName, number> name = {};`
 
     ```cpp
@@ -228,6 +262,7 @@ cout << str_list[0] << endl;    // abc
     | .size()  | 获取长度 |
     | .begin() | 初始位置 |
     | .end()   | 终止位置 |
+    | .back()  | 末尾的值 |
 
 ### 4.2. 增删改查
 
@@ -273,6 +308,9 @@ cout << str_list[0] << endl;    // abc
     #include <algorithm>
     float min = *min_element(vec.begin(), vec.end());   // 最小值
     int min_position = min_element(vec.begin(), vec.end()) - vec.begin();   // 最小值所在位置
+
+    // 访问最后一个元素
+    vec.back();
     ```
 
 ## 5. 字符串 Char & String
@@ -323,10 +361,13 @@ cout << str_list[0] << endl;    // abc
     s1.append(string s)  // 追加字符串
     s1.append(int n, char c)  // 追加 n 个 c 字符
 
-    // strcat
+    // strcat（不推荐，有内存泄露风险）
     char a[10] = "abc";
     char b[5] = "fbs";
     strcat(a, b);   // a = "abcfbs"
+    // strncat（推荐）
+    char *strncat(char *dest, const char *src, size_t n);
+    strncat(a, b, sizeof(a));
     ```
 
 3. 拼接
@@ -346,7 +387,13 @@ cout << str_list[0] << endl;    // abc
 
 ### 5.4. 删
 
-1. 删除
+1. 清空
+
+    ```bash
+    memset(a, 0, sizeof(a))
+    ```
+
+2. 删除
 
     ```cpp
     s1.erase(int a, int b)  // 删除 a 之后的 b 个字符
@@ -562,15 +609,19 @@ cout << str_list[0] << endl;    // abc
 4. time_t 转 Char
 
     ```cpp
+    // 推荐使用 strftime, 注意不要漏掉&
+    char t_char[64];
+    strftime(t_char, sizeof(t_char), "%Y-%02m-%02d %02H:%02M:%02S", localtime(&time(0)));
+    
     // time_t 转 char
     char *Time2Char(time_t t) {
-        static char t_str[64];  // static 必须
+        static char t_char[64];  // static 必须
         tm t_tm;
         localtime_r(&t, &t_tm);
 
-        sprintf(t_str, "%04d-%02d-%02d %02d:%02d:%02d", t_tm.tm_year + 1900, t_tm.tm_mon + 1, t_tm.tm_mday, t_tm.tm_hour, t_tm.tm_min, t_tm.tm_sec);
+        sprintf(t_char, "%04d-%02d-%02d %02d:%02d:%02d", t_tm.tm_year + 1900, t_tm.tm_mon + 1, t_tm.tm_mday, t_tm.tm_hour, t_tm.tm_min, t_tm.tm_sec);
 
-        return t_str;
+        return t_char;
     }
     ```
 

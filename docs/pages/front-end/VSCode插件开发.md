@@ -23,8 +23,31 @@
 
    > 右下角会显示 `Hello World from Aniku!` 的提示
 
-## 2. 参考
+## 2. packs 开发
+
+1. 跟一般开发vscode插件一样，运行 `yo code`, 选择 `New Extension Pack`
+
+- [Extension Packs🔗](https://code.visualstudio.com/blogs/2017/03/07/extension-pack-roundup)
+
+## 3. 打包
+
+1. 安装打包工具，有 node 和 npm 版本要求，需要注意
+
+    ```bash
+    npm install -g @vscode/vsce
+    ```
+
+2. 在 vscode 插件目录下运行下面的命令，生成的 vsix 文件就是打包好的插件
+    > 生成好的 vsix 文件不能直接拖入安装，只能从扩展的右上角选择 Install from VSIX 安装
+
+    ```bash
+    vsce package
+    ```
+
+- [写一个VSCode扩展🔗](https://kuizuo.cn/vscode-extension/#%E6%9C%AC%E5%9C%B0%E6%89%93%E5%8C%85)
+
+## 4. 参考
 
 - [vscode 插件开发指南（一）-理论篇🔗](https://juejin.cn/post/6960626872791072798#heading-0)
 - [vocode 插件开发中文文档🔗](https://liiked.github.io/VS-Code-Extension-Doc-ZH/#/get-started/your-first-extension)
-- [vscode插件开发及常用API介绍🔗](https://juejin.cn/post/6844903811941679117)
+- [vscode 插件开发及常用 API 介绍🔗](https://juejin.cn/post/6844903811941679117)
