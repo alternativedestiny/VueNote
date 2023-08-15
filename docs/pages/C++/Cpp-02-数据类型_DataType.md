@@ -218,7 +218,7 @@ cout << str_list[0] << endl;    // abc
 
     ```
 
-## 3. Array
+## 3. 静态数组 Array
 
 1. array(c++11)：与数组一样，array 对象的长度也是固定的，也是用栈（静态内存分配），而不是自由存储区，因此其效率与数组相同，但更方便，更安全。
 2. 创建 array: `array<typeName, number> name = {};`
@@ -238,84 +238,9 @@ cout << str_list[0] << endl;    // abc
     }
     ```
 
-## 4. Vector
+## 4. 字符串 Char & String
 
-### 4.1. 创建 Vector
-
-1. 创建 vecotr: 是一种动态数组，使用 new 和 delete 来管理内存，但这种工作是自动完成的。
-
-    ```cpp
-    #include <vector>
-
-    using namespace std;
-
-    vector<int> v1;         // 创建空 vector
-    vector<int> v2(5);      // 创建长度为 5
-    vector<int> v3(5, 0);   // 创建长度为 5, 值全部为 0 的 vector
-    vector<int> v4(v3);     // 创建 v3 的副本 v4
-    ```
-
-2. 属性
-
-    | 属性     | 内容     |
-    | -------- | -------- |
-    | .size()  | 获取长度 |
-    | .begin() | 初始位置 |
-    | .end()   | 终止位置 |
-    | .back()  | 末尾的值 |
-
-### 4.2. 增删改查
-
-1. 增
-
-    ```cpp
-    // 末尾增加
-    vec.push_back(4);
-    // 指定位置插入
-    vec.insert(vec.begin(), 10);      // 在初始位置插入 10
-    vec.insert(vec.begin() + 2, 10);  // 在位置 2 插入 10
-
-    // vector 拼接
-    vec.insert(vec.end(), vec2.begin(), vec2.end());
-    ```
-
-2. 删
-
-    ```cpp
-    // 删除并返回最后一位
-    vec.pop_back();
-    // 删除指定位置的元素
-    vec.erase(vec.begin() + 3); // 删除第 3 个元素
-    // 删除所有元素
-    vec.clear();
-    ```
-
-3. 改
-4. 查
-
-    ```cpp
-    // 遍历：普通方法
-    for (size_t i = 0; i < vec.size(); i++) {
-        cout << vec[i] << endl;
-        // 注意：即便 i>vec.size(), vec[i] 也是可以访问的
-    }
-    // 遍历：指针
-    for (size_t it = vec.begin(); it != vec.end(); it++){
-        cout << *it << endl;
-    }
-
-    // 查询最大最小值及其位置
-    #include <algorithm>
-    float min = *min_element(vec.begin(), vec.end());   // 最小值
-    int min_position = min_element(vec.begin(), vec.end()) - vec.begin();   // 最小值所在位置
-
-    // 访问最后一个元素
-    vec.back();
-    ```
-
-## 5. 字符串 Char & String
-
-### 5.1. 创建字符串
+### 4.1. 创建字符串
 
 1. Char
 
@@ -336,7 +261,7 @@ cout << str_list[0] << endl;    // abc
     string s2 = "is"
     ```
 
-### 5.2. 访问
+### 4.2. 访问
 
 1. 访问
 
@@ -347,7 +272,7 @@ cout << str_list[0] << endl;    // abc
 
 2. 遍历
 
-### 5.3. 增
+### 4.3. 增
 
 1. 插入
 
@@ -385,7 +310,7 @@ cout << str_list[0] << endl;    // abc
     strcpy(s1, s2)  // 把 s2 拷贝到 s1 中
     ```
 
-### 5.4. 删
+### 4.4. 删
 
 1. 清空
 
@@ -399,7 +324,7 @@ cout << str_list[0] << endl;    // abc
     s1.erase(int a, int b)  // 删除 a 之后的 b 个字符
     ```
 
-### 5.5. 改
+### 4.5. 改
 
 1. 替换
 
@@ -438,7 +363,7 @@ cout << str_list[0] << endl;    // abc
 
     ```
 
-### 5.6. 查
+### 4.6. 查
 
 1. 字符查询
 
@@ -465,7 +390,7 @@ cout << str_list[0] << endl;    // abc
     s1.length();    // string
     ```
 
-### 5.7. 其他操作
+### 4.7. 其他操作
 
 1. 比较
 
@@ -504,9 +429,9 @@ cout << str_list[0] << endl;    // abc
     sscanf(c, "%d-%d-%d %d:%d:%d", &year, &month, &day, &hour, &minute, &second);
     ```
 
-## 6. 日期时间
+## 5. 日期时间
 
-### 6.1. 时间格式
+### 5.1. 时间格式
 
 1. time_t: 本质为长整型 (long)
 
@@ -549,7 +474,7 @@ cout << str_list[0] << endl;    // abc
         }
         ```
 
-### 6.2. 时间转换
+### 5.2. 时间转换
 
 1. time_t <-> tm
 
@@ -662,7 +587,7 @@ cout << str_list[0] << endl;    // abc
     | %Z   | 时区的名称或缩写                                        | CDT                      |
     | %%   | 一个 % 符号                                             | %                        |
 
-### 6.3. 时间使用
+### 5.3. 时间使用
 
 1. 延时
 
@@ -672,9 +597,9 @@ cout << str_list[0] << endl;    // abc
     usleep(5);  // 延时 5 微秒
     ```
 
-## 7. 类型转换
+## 6. 类型转换
 
-### 7.1. 数字 -> 字符串
+### 6.1. 数字 -> 字符串
 
 1. `to_string(i)` (c++11)
 2. `sprintf`
@@ -687,7 +612,7 @@ cout << str_list[0] << endl;    // abc
 
 3. 常用
 
-### 7.2. 字符串 -> 数字
+### 6.2. 字符串 -> 数字
 
 1. `stoi`和`stof` (c++11)
 
@@ -708,7 +633,7 @@ cout << str_list[0] << endl;    // abc
     long k = atol(c1);
     ```
 
-### 7.3. char <-> string
+### 6.3. char <-> string
 
 ```cpp
 // char -> string
@@ -720,7 +645,7 @@ char *c1 = str1.c_str();
 char *c1 = (char*)str1.data();
 ```
 
-### 7.4. ASCII 码转换
+### 6.4. ASCII 码转换
 
 1. 字符 <-> int
 
@@ -729,9 +654,9 @@ char *c1 = (char*)str1.data();
     int n = (int)('a')
     ```
 
-## 8. 修饰符
+## 7. 修饰符
 
-### 8.1. extern
+### 7.1. extern
 
 1. 声明 extern 关键字的全局变量和函数可以使得它们能够跨文件被访问
 2. extern "C": 在 C++中使用 C 语言
@@ -743,6 +668,6 @@ char *c1 = (char*)str1.data();
     }
     ```
 
-### 8.2. const
+### 7.2. const
 
-### 8.3. static
+### 7.3. static

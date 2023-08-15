@@ -373,7 +373,16 @@
 ## 3. 向量 Vector
 
 1. vector：可以简单的认为，向量是一个能够存放任意类型的动态数组，vector 的元素不仅仅可以是 int、double、string 还可以是`结构体`，结构体要定义为`全局`的
-2. 基本操作
+2. 属性
+
+    | 属性     | 内容     |
+    | -------- | -------- |
+    | .size()  | 获取长度 |
+    | .begin() | 初始位置 |
+    | .end()   | 终止位置 |
+    | .back()  | 末尾的值 |
+
+3. 基本操作
    1. 头文件`#include<vector>`
    2. 创建 vector 对象：`vector<int> vec`
 
@@ -383,6 +392,7 @@
         vector<int> vec2(10, 0);       // 定义长度为 10, 初值为 0 的 vec
         vector<int> vec3 = {1, 2, 3};  // 定义初值为 1,2,3 的 vec
         vector<int> vec4{1, 2, 3};     // 定义初值为 1,2,3 的 vec
+        vector<int> vec5(vec4);        // 创建 vec4 的副本 vec5
         ```
 
    3. 使用下标访问元素`cout<<vec[0]<<endl`
@@ -400,8 +410,8 @@
         }
         ```
 
-3. 增删改查
-   1. 增加
+4. 增删改查
+    1. 增加
 
         ```cpp
         // 尾部插入元素
@@ -417,9 +427,11 @@
         vec2.assign(vec1.begin(), vec1.end());
         ```
 
-   2. 删除
+    2. 删除
 
         ```cpp
+        // 删除并返回最后一位
+        vec.pop_back();
         // 删除元素
         vec.erase(vec.begin() + 2);  // 删除第三个元素
         // 清空
@@ -438,7 +450,7 @@
         }
         ```
 
-   3. 修改
+    3. 修改
 
         ```cpp
         // 修改元素
@@ -448,8 +460,30 @@
         vec.resize(num);
         ```
 
-4. 计算
-   1. 求和
+    4. 查询
+
+        ```cpp
+        // 遍历：普通方法
+        for (size_t i = 0; i < vec.size(); i++) {
+            cout << vec[i] << endl;
+            // 注意：即便 i>vec.size(), vec[i] 也是可以访问的
+        }
+        // 遍历：指针
+        for (size_t it = vec.begin(); it != vec.end(); it++){
+            cout << *it << endl;
+        }
+
+        // 查询最大最小值及其位置
+        #include <algorithm>
+        float min = *min_element(vec.begin(), vec.end());   // 最小值
+        int min_position = min_element(vec.begin(), vec.end()) - vec.begin();   // 最小值所在位置
+
+        // 访问最后一个元素
+        vec.back();
+        ```
+
+5. 计算
+    1. 求和
 
         ```cpp
         #include <numeric>  // 需要包含此包
@@ -458,9 +492,9 @@
         float sum = accumulate(vec.begin(), vec.end(), 0.0);
         ```
 
-   2. 排序，参考本章结构体排序
+    2. 排序，参考本章结构体排序
 
-5. 二维 vector
+6. 二维 vector
 
     ```cpp
     // 定义二维 vec
@@ -470,7 +504,7 @@
     vec[i][j];  // 第 i 个 vec 的第 j 个元素
     ```
 
-6. 算法
+7. 算法
 
 - [参考链接 1🔗](https://blog.csdn.net/duan19920101/article/details/50617190)
 - [参考链接 2🔗](https://www.runoob.com/w3cnote/cpp-vector-container-analysis.html)
@@ -501,7 +535,7 @@
     map_name["d"] = 4;
     map_name.insert(pair<string,int> ("d",4));
     map_name.insert(map<string,int>::value_type("d",4));
-    // 如果map的值为vector可以用push_back
+    // 如果 map 的值为 vector 可以用 push_back
     map_name["d"].push_back(4);
 
     // 删除
@@ -512,7 +546,7 @@
     map_name["b"] = 10; // 将 b 的值修改成 0
 
     // 查询
-    map_name["a"]   // 注意当key不存在时，会自动创建
+    map_name["a"]   // 注意当 key 不存在时，会自动创建
     map_name.at("a");  // 返回对应值
 
     // 查找
@@ -544,7 +578,7 @@
     map_name.key_comp("a","b")  // a 在 b 前返回 true
     ```
 
-6. 按照值排序 (map 本身会按照 key 排序）
+6. 按照值排序，map 本身会按照 key 排序
 
     ```cpp
     #include <algorithm>

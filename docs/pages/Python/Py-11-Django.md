@@ -12,6 +12,8 @@
 
     ```bash
     django-admin start mysite
+    # 最近版的 django 改为
+    django-admin startproject mysite
     ```
 
 3. 项目目录，之后的路径默认在项目路径第一个`mysite/`之下
@@ -100,10 +102,32 @@
 
         # Create your views here.
         def index(request):
-            return render(request, '../templates/html/index.html')
+            return render(request, './html/index.html')
         ```
 
-   3. 然后在 app 中添加路由，在`myapp/urls.py`中
+   3. 在 settings.py 中的 TEMPLATES 中加入 html 路径
+
+        ```python
+        TEMPLATES = [
+            {
+                'BACKEND': 'django.template.backends.django.DjangoTemplates',
+                'DIRS': [
+                    './templates'   # html 路径
+                ],
+                'APP_DIRS': True,
+                'OPTIONS': {
+                    'context_processors': [
+                        'django.template.context_processors.debug',
+                        'django.template.context_processors.request',
+                        'django.contrib.auth.context_processors.auth',
+                        'django.contrib.messages.context_processors.messages',
+                    ],
+                },
+            },
+        ]
+        ```
+
+   4. 然后在 app 中添加路由，在`myapp/urls.py`中
 
         ```python
         from django.urls import path
@@ -114,7 +138,7 @@
         ]
         ```
 
-   4. 最后在项目路由`mysite/urls.py`中引入 app 路由
+   5. 最后在项目路由`mysite/urls.py`中引入 app 路由
 
         ```python
         from django.contrib import admin
@@ -126,7 +150,7 @@
         ]
         ```
 
-   5. 启动项目后就可以在首页看到`Hello World!`
+   6. 启动项目后就可以在首页看到`Hello World!`
 
 ## 3. 创建 HTML 模板
 
