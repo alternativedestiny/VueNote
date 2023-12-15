@@ -31,7 +31,7 @@
 
 ### 2.2. docker 使用
 
-1. 拉取（下载）容器
+1. 拉取（下载）镜像
 
     ```bash
     # 自动下载最新的 ubuntu
@@ -55,18 +55,27 @@
 
 3. 常用命令
 
-    | 命令                                     | 功能                           |
-    | ---------------------------------------- | ------------------------------ |
-    | docker -v  或  docker version            | 查看 docker 版本命令           |
-    | docker start [container_name]            | 运行容器                       |
-    | docker attach [container_id]             | 进入容器                       |
-    | docker exec -it [container_name] /bin/sh | 在容器中开启一个交互模式的终端 |
-    | docker restart [container_id]            | 重启容器                       |
-    | docker rm [container_name]               | 删除容器                       |
-    | docker images 或 docker image ls         | 显示已抽取的镜像               |
-    | docker ps                                | 显示运行中的镜像               |
-    | docker ps -a                             | 显示所有镜像                   |
-    | exit                                     | 退出容器                       |
+    | 命令                                           | 功能                           |
+    | ---------------------------------------------- | ------------------------------ |
+    | docker -v  或  docker version                  | 查看 docker 版本命令           |
+    | docker start [container_name]                  | 运行容器                       |
+    | docker attach [container_id]                   | 进入容器                       |
+    | docker exec -it [container_name] /bin/sh       | 在容器中开启一个交互模式的终端 |
+    | docker restart [container_id]                  | 重启容器                       |
+    | docker rm [container_name]                     | 删除容器                       |
+    | docker rm -f [container_name]                  | 强制删除容器                   |
+    | docker export [container_id] > *.tar           | 导出容器                       |
+    | docker import - [container_name] < *.tar       | 导入容器                       |
+    | docker commit [IMAGE_NAME]:[TAG]               | 容器保存成镜像                 |
+    | docker rename [原容器名] [新容器名]            | 容器重命名                     |
+    | docker save [IMAGE_ID] > *.tar                 | 导出镜像                       |
+    | docker load < *.tar                            | 导出镜像                       |
+    | docker tag [镜像 id] [新镜像名称]:[新镜像标签] | 重命名镜像                     |
+    | docker images 或 docker image ls               | 显示已抽取的镜像               |
+    | docker rmi [IMAGE_ID]                          | 删除镜像                       |
+    | docker ps                                      | 显示运行中的镜像               |
+    | docker ps -a                                   | 显示所有镜像                   |
+    | exit                                           | 退出容器                       |
 
 4. 安装 wget
 
@@ -91,6 +100,13 @@
     docker cp file_path CONTAINER_ID:path
     # 从容器拷贝到本地
     docker cp CONTAINER_ID:path file_path
+    
+    ```
+
+7. 查看日志
+
+    ```bash
+    sudo docker logs [CONTAINER_ID]
     ```
 
 ### 2.3. docker 安装 python 环境
@@ -110,4 +126,37 @@
     docker run -it --name py310 python:3.10.11 /bin/bash
     ```
 
-### 2.4. 容器打包成镜像
+### 2.4. docker 打包镜像
+
+1. 编写 Dockerfile
+
+    ```Dockerfile
+    # 基于的容器版本
+    From python:3.7
+    # 添加文件，即程序文件
+    ADD . /MrDoc
+    # 工作路径
+    WORKDIR /MrDoc
+    # 安装 Python 依赖包
+    RUN pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
+    RUN pip install -r ./MrDoc/requirements.txt
+    # 开放端口
+    EXPOSE 8086
+    # 程序运行
+    CMD ["python", "./MrDoc/manage.py", "runserver", "0.0.0.0:8086"]
+    ```
+
+2. 编译
+
+    ```bash
+    # 注意最后面有个 `.`
+    sudo docker build --no-cache -t "grdoc" .
+    # 或
+    docker build -t grdoc:v1.0 .
+    ```
+
+3. 生成容器并运行
+
+    ```bash
+    sudo docker run -it -d -p 0.0.0.0:8086:8086 grdoc:v1.0
+    ```

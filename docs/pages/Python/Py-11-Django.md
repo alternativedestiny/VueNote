@@ -223,7 +223,7 @@
     <link href="static/css/style.css" rel="stylesheet" type="text/css" media="all" />
 
     <!-- 导入 js -->
-    <script src=static/js/jquery-1.11.1.min.js"></script>
+    <script src="static/js/jquery-1.11.1.min.js"></script>
 
     <!-- 插图 -->
     <img src="static/img/img1.jpg" alt=" " class="img-responsive" />
@@ -600,6 +600,51 @@
     console.log(json_data[0].key1);     // val1
     ```
 
+3. 针对 element-ui 使用 list 类型数据的方法
+
+    ```python
+    def func(request):
+        json_data = []
+        for i in range(len(m_data)):
+            json_data.append({
+                "key1": val1,
+                "key2": val2,
+                "key3": val3
+            })
+
+        # 使用 locals 可以返回当前函数的所有变量
+        return JsonResponse({'data': json_data})
+    ```
+
+    ```js
+    // 前端就可以直接使用
+    function table1(ret) {
+        var Main = {
+            data() {
+                return {
+                    tableData: ret.data
+                }
+            },
+            methods: {
+                setCurrent(row) {
+                    this.$refs.singleTable.setCurrentRow(row);
+                },
+                handleCurrentChange(row) {
+                    console.log(row.name)
+                }
+            }
+        };
+        var Ctor = Vue.extend(Main);
+        new Ctor().$mount('#table1');
+    }
+
+    $(document).ready(function () {
+        $.getJSON("func", function (ret) {
+            table1(ret);
+        })
+    })
+    ```
+
 ### 7.2. 前端请求后端返回 Json 数据
 
 1. 后端查询函数
@@ -653,8 +698,7 @@
 
 ### 7.3. 表单提交 GET&POST
 
-1. GET&POST 都是 AJAX 函数的简写
-   比如在 jQuery 使用 POST 时，POST 函数语法如下
+1. GET&POST 都是 AJAX 函数的简写，比如在 jQuery 使用 POST 时，POST 函数语法如下
 
     ```js
     jQuery.post(url,data,success(data, textStatus, jqXHR),dataType)

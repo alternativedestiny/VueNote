@@ -624,6 +624,13 @@
 
 1. Map 创建
 
+    ```cpp
+    struct A {};
+    struct B {};
+
+    map<A, B> struct_map;
+    ```
+
 ## 5. 哈希/散列 HashTable/HashMap
 
 1. 哈希表 hashmap
