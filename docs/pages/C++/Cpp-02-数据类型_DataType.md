@@ -370,7 +370,7 @@ cout << str_list[0] << endl;    // abc
     ```cpp
     // 查找
     s1.find(s2);     // 返回起始位置或-1，大小写敏感
-    if (s1.find(s2) != string::npos){   // string::npos 常用作没有匹配到内容的判定结果
+    if (s1.find(s2) == string::npos){   // string::npos 常用作没有匹配到内容的判定结果
         cout << "Can't find " << s2 << endl;
     }
     s1.rfind(s2);    // 从后往前查找，其他同上
@@ -409,7 +409,8 @@ cout << str_list[0] << endl;    // abc
     ```cpp
     /* c++11 以前没有通用的字符串分割程序 */
     // 字符串分割函数：要分割的字符串 s_in, 分割结果 s_out, 分隔符 delimiter
-    void Split(const string &s_in, vector<string> &s_out, const string &delimiter = " ") {
+    void split(const string &s_in, vector<string> &s_out, const string &delimiter = " ") {
+        s_out.clear();
         string::size_type lastPos = s_in.find_first_not_of(delimiter, 0);
         string::size_type pos = s_in.find_first_of(delimiter, lastPos);
         while (string::npos != pos || string::npos != lastPos) {

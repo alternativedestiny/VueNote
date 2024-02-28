@@ -7,8 +7,13 @@
 1. 下载安装 [Docker🔗](https://www.docker.com/)
 2. 更换国内源
    > 在 Docker Seting 中修改 Doker Engine 的配置文件，在"registry-mirrors"配置中添加国内镜像，比如使用官方中国区`https://registry.docker-cn.com`
+   即
 
-    <img src='../images/docker_setting.png'>
+   ```json
+   "registry-mirrors":["https://registry.docker-cn.com"]
+   ```
+
+    ![镜像](../images/docker_setting.png)
 
 ### 1.2. Linux 安装
 
@@ -111,7 +116,7 @@
 
 ### 2.3. docker 安装 python 环境
 
-1. 下拉 python 环境
+1. 以 django 项目为例，下拉 python 环境
 
     ```bash
     docker pull python:3.10.11
@@ -134,29 +139,29 @@
     # 基于的容器版本
     From python:3.7
     # 添加文件，即程序文件
-    ADD . /MrDoc
+    ADD . /project_folder
     # 工作路径
-    WORKDIR /MrDoc
+    WORKDIR /project_folder
     # 安装 Python 依赖包
     RUN pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
-    RUN pip install -r ./MrDoc/requirements.txt
+    RUN pip install -r ./project_folder/requirements.txt
     # 开放端口
     EXPOSE 8086
     # 程序运行
-    CMD ["python", "./MrDoc/manage.py", "runserver", "0.0.0.0:8086"]
+    CMD ["python", "./project_folder/manage.py", "runserver", "0.0.0.0:8086"]
     ```
 
 2. 编译
 
     ```bash
     # 注意最后面有个 `.`
-    sudo docker build --no-cache -t "grdoc" .
+    sudo docker build --no-cache -t "project_name" .
     # 或
-    docker build -t grdoc:v1.0 .
+    docker build -t project_name:v1.0 .
     ```
 
 3. 生成容器并运行
 
     ```bash
-    sudo docker run -it -d -p 0.0.0.0:8086:8086 grdoc:v1.0
+    sudo docker run -it -d -p 0.0.0.0:8086:8086 project_name:v1.0
     ```

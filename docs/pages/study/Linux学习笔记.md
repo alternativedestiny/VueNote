@@ -348,7 +348,16 @@
     | ESTABLISHED | 一个处于活跃状态的连接                                             |
     | TIME_WAIT   | 一个刚被终止的连接。它只持续 1 至 2 分钟，然后就会变成 LISTEN 状态 |
 
-3. 参考链接 [Linux netstat 命令介绍🔗](https://www.cnblogs.com/cheesezh/p/5169498.html)
+3. 修改 ip
+
+    ```bash
+    # 修改IP
+    vi /etc/network/interfaces
+    # 重启网络
+    service networking restart
+    ```
+
+4. 参考链接 [Linux netstat 命令介绍🔗](https://www.cnblogs.com/cheesezh/p/5169498.html)
 
 ### 5.6. 文件指令
 
@@ -716,6 +725,8 @@
     tar -xvf file.tar
     # 解压 .tar.gz
     tar -zxvf file.tar.gz
+    # 解压到指定目录
+    tar -zxvf file.tar.gz -C dirname
     ```
 
 ### 6.4. coredump
@@ -809,6 +820,15 @@
 
     ```bash
     sudo passwd username
+    ```
+
+3. 密码错误次数过多解锁
+
+    ```bash
+    # 重置登录次数
+    pam_tally --user username --reset=0
+    # 或
+    pam_tally2 -u username -r
     ```
 
 ## 8. 定时任务 crontab

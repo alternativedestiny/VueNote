@@ -89,3 +89,28 @@
 ## 2. 返回值
 
 1. char 类型返回值
+
+## 3. 函数使用
+
+### 3.1. system()
+
+1. system 执行状态使用
+
+    ```cpp
+
+    int status = system(cmd);
+    if (-1 == status)
+    {
+        return false;
+    }
+    if (!WIFEXITED(status))
+    {
+        return false;
+    }
+    if (WEXITSTATUS(status))
+    {
+        return false;
+    }
+    
+    return true;
+    ```

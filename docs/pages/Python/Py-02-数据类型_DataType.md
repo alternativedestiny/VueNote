@@ -594,7 +594,7 @@
 
 2. 创建日期
 
-    > 批量生成日期数据参考 [pandas 笔记](Python-05-Pandas.md###-1.2.-生成数据)
+    > 批量生成日期数据参考 [pandas 笔记](Py-05-Pandas.md###-1.2.-生成数据)
 
     ```python
     # 导入 datetime 包

@@ -117,12 +117,12 @@
    1. 代码
 
         ```markdown
-        <img src='../images/2018-07-17-12-10-57.png' width=200>
+        <img src='../images/2018-07-17-12-10-57.png' alt='' width=200>
         ```
 
    2. 效果如下
 
-        <img src='../images/2018-07-17-12-10-57.png' width=200>
+        <img src='../images/2018-07-17-12-10-57.png' alt='' width=200>
 
 ## 4. 表格
 

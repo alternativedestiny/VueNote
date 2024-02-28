@@ -204,6 +204,7 @@ db.close()
 2. MySQL 字符或英文的问题
    1. 错误提示`pymysql.err.InternalError: (1054, "Unknown column 'xxxxx' in 'field list'")`
    2. 解决方法：在 SQL 语句中将 %s 加引号改成 '%s'
+3. sql 语言使用单引号
 
 ## 4. Navicat 可视化工具
 
@@ -227,7 +228,7 @@ db.close()
         net stop mysql
         ```
 
-        <img src='../images/stopmysql.png' width=400>
+        <img alt='stop' src='../images/stopmysql.png' width=400>
 
    2. 执行重置命令，执行完成后，Ctrl+c 退出
 
@@ -235,7 +236,7 @@ db.close()
         mysqld --init-file="d:\\mysql-8.0.17-winx64\\abc.txt" --console
         ```
 
-        <img src='../images/resetmysql.png' width=900>
+        <img alt='mysqld' src='../images/resetmysql.png' width=900>
 
    3. 启动 MySQL
 
@@ -243,7 +244,7 @@ db.close()
         net start mysql
         ```
 
-        <img src='../images/startmysql.png' width=400>
+        <img alt='start' src='../images/startmysql.png' width=400>
 
    4. 用新的密码登录
 
@@ -251,4 +252,4 @@ db.close()
         mysql -u root -p
         ```
 
-        <img src='../images/loginmysql.png' width=500>
+        <img alt='login' src='../images/loginmysql.png' width=500>

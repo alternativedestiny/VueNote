@@ -675,10 +675,10 @@
     | MultiIndex                | 支持双列目录                                                                 |
     | na_values=[5]             | 5 和 5.0 会被认为是 NaN                                                      |
     | na_valuede=["Na","0"]     | Na 和 0 会被认为是 NaN                                                       |
-    | nrows                     | 读取的行数                                                                   |
+    | nrows=num                 | 读取的行数                                                                   |
     | parse_dates=['tm']        | 将'tm'列读取成 datetime 格式，也可以用列号                                   |
     | sep=':'                   | 分隔符，支持`':'`等符号，默认为`','`，多空格或 Tab 用`'\\s+'`, 多种分隔符用` | `隔开 |
-    | skiprows=[0,3]            | 跳过第 0 行和第 3 行                                                         |
+    | skiprows=[0,3]            | 跳过第 0 行和第 3 行，批量跳过 0-3 行：skiprows=range[0,3]                   |
     | skipfooter=2              | 跳过最后两行，只支持 int 型，默认 0                                          |
     | skip_blank_lines=True     | 是否跳过空行，默认 True                                                      |
     | true_values=["yes"]       | yes 被认为 True                                                              |

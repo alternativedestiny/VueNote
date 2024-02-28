@@ -32,7 +32,17 @@
     }
     ```
 
-3. 结构体排序
+3. 创建带初值的结构
+
+    ```cpp
+    struct Name {
+        int a;
+        float b;
+        Name() : a(0), b(0.0) {};
+    };
+    ```
+
+4. 结构体排序
 
     ```cpp
     // 先定义一个排序依据：按照 book_id 升序排列
@@ -480,6 +490,12 @@
 
         // 访问最后一个元素
         vec.back();
+
+        // 查询元素是否存在
+        if (find(vec.begin(), vec.end(), vec[i]) == vec.end())
+        {
+            printf("未找到元素。\n");
+        }
         ```
 
 5. 计算

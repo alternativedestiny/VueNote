@@ -97,7 +97,7 @@
 
 5. Windows 安装，默认下一步即可（默认不添加环境变量）, 可在安装过程中选择配置环境变量，也可以自行配置环境变量。根据安装路径添加环境变量，重启生效
 
-   <img src='../images/Python-01-path.png' width=600>
+   <img src='../images/Python-01-path.png' alt='' width=600>
 
 6. 避免一开始就激活 base 环境，可以设置
 
@@ -278,7 +278,7 @@
 
 1. 安装 Python 插件
 
-   <img src='../images/Python_vscode.png' width=400>
+   <img src='../images/Python_vscode.png' alt='' width=400>
 
 2. 创建虚拟环境（用全局环境可以跳过）
 3. 为项目添加环境
@@ -286,16 +286,16 @@
    2. `Ctrl+Shift+P` 打开命令面板
    3. 选择 `Python：选择解释器`(`Python: Select Interpreter`)
 
-        <img src='../images/select interpreter.png' width=600>
+        <img src='../images/select interpreter.png' alt='' width=600>
 
    4. 用全局环境可以选择已经列出的环境，否则选择`Enter interpreter path`，然后选`find`在弹出的窗口中选择已创建的虚拟环境
 
-        <img src='../images/interpreter_path.png' width=600>
-        <img src='../images/find.png' width=600>
+        <img src='../images/interpreter_path.png' alt='' width=600>
+        <img src='../images/find.png' alt='' width=600>
 
 4. 添加配置：可以根据自己的项目配置 Python、Django 等
 
-    <img src='../images/add_config.gif' width=800>
+    <img src='../images/add_config.gif' alt='' width=800>
 
 5. 然后就可以开始调试运行了
 
@@ -421,7 +421,18 @@
 
 1. 打开`File->Settings->Tools->Terminal`, Shell path 选择 cmd
 
-    ![图 1](../images/2022-11-21_91.png)  
+    ![图 1](../images/2022-11-21_91.png)
+
+### 6.5. Pycharm 使用和 VS Code 相同快捷键
+
+1. 打开设置，点击`按键映射`，点击`在设置 i 中过去更多按键映射`
+    ![图 0](../images/2024-01-10_0.png)  
+
+2. 在跳转到的插件页面选择并安装 `VSCode Keymap`
+    ![图 1](../images/2024-01-10_20.png)  
+
+3. 返回`按键映射`界面，选择`VSCode`并应用
+    ![图 4](../images/2024-01-10_40.png)  
 
 ## 7. 备注
 

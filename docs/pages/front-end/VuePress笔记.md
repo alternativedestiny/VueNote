@@ -73,7 +73,7 @@
                 |_config.js
             |_pages/
                 |_Python/
-                    |_Python-01-环境_Env.md
+                    |_Py-01-环境_Env.md
     ```
 
 3. 源码：可以直接放在 config.js 文件，也可以单独放到一个 js 文件中然后导入。
