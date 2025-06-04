@@ -8,6 +8,8 @@
 
     ```bash
     pip install pandapower
+    # 安装 pandapower 及所需外部包
+    pip install pandapower["all"]
     ```
 
 4. [官方文档🔗](http://www.pandapower.org/start/)
@@ -52,10 +54,10 @@
 
 2. gen 发电机
 
-    | 参数       | 说明           | 参数类型 | 参数设置   |
-    | ---------- | -------------- | -------- | ---------- |
+    | 参数       | 说明           | 参数类型 | 参数设置                          |
+    | ---------- | -------------- | -------- | --------------------------------- |
     | name       | 名称           | string   |
-    | type       | 发电机类型     | string   |sync-同步发电机;async-异步发电机
+    | type       | 发电机类型     | string   | sync-同步发电机；async-异步发电机 |
     | bus        | 母线           | int      |
     | p_mw       | 发电机有功     | float    |
     | vm_pu      | 电压设定       | float    |
@@ -69,7 +71,7 @@
     | xdss_pu    | 单位电抗       | float    |
     | rdss_pu    | 单位电阻       | float    |
     | cos_phi    | 发电机攻角     | float    |
-    | in_service | 是否正在使用   | boolean  | True/False |
+    | in_service | 是否正在使用   | boolean  | True/False                        |
 
 3. line 线路 [文档🔗](https://pandapower.readthedocs.io/en/v2.2.0/elements/line.html)
 
@@ -143,3 +145,41 @@
     | ------ | ----- | -------- |
     | p_mw   | float | 有功负荷 |
     | q_mvar | float | 无功负荷 |
+
+### 3.3. 创建网络
+
+1. 手动创建网络方法
+
+    ```python
+    import pandapower as pp
+    import pandapower.plotting as plt
+
+    # 创建网络
+    net = pp.create_empty_network()
+    # 创建母线
+    b1 = pp.create_bus(net, vn_kv=20, name="Bus 1")
+    b2 = pp.create_bus(net, vn_kv=0.4, name="Bus 2")
+    b3 = pp.create_bus(net, vn_kv=0.4, name="Bus 3")
+    # 创建外部电网
+    pp.create_ext_grid(net, bus=b1, vm_pu=1.02, name="Grid Connection")
+    # 创建发电机
+    pp.create_gen(net, bus=0, p_mw=100, vm_pu=1.02, name="Generator")
+    # 创建变压器
+    pp.create_transformer(net, hv_bus=b1, lv_bus=b2, std_type="0.4 MVA 20/0.4 kV", name="Trafo1")
+    # pp.create_transformer(net, hv_bus=b1, lv_bus=b3, std_type="0.4 MVA 20/0.4 kV", name="Trafo2")  # 创建变压器
+    # 创建负荷
+    ld1 = pp.create_load(net, bus=b3, p_mw=0.1, q_mvar=0.05, name="Load")
+    # 创建线路（4 根 50 平方毫米，铝）
+    ln1 = pp.create_line(net, from_bus=b1, to_bus=b2, length_km=0.1, name="Line1", std_type="NAYY 4x50 SE")
+    # 自定义线路类型
+    custom_std_type = pp.create_std_type(net, {"r_ohm_per_km": 0.01, "x_ohm_per_km": 0.02, "c_nf_per_km": 10, "max_i_ka": 0.4, "type": "ol"}, name='Custom Line Type', element="line")
+    ln2 = pp.create_line(net, from_bus=b2, to_bus=b3, length_km=0.1, name="Line2", std_type='Custom Line Type')  # 创建线路
+
+    plt.simple_plot(net, plot_loads=True, plot_gens=True)  # 绘制节点图
+
+    # 计算潮流
+    pp.runpp(net)
+    print(net.res_bus)
+    print(net.res_line)
+
+    ```

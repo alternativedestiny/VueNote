@@ -420,6 +420,16 @@
         }
         ```
 
+   5. 结构体继承
+
+        ```cpp
+        struct struct_b : virtual struct_a
+        {
+            int b1;
+            int b2;
+        };
+        ```
+
 4. 增删改查
     1. 增加
 
@@ -645,6 +655,7 @@
     struct B {};
 
     map<A, B> struct_map;
+    map<A, vector<B> > struct_map;
     ```
 
 ## 5. 哈希/散列 HashTable/HashMap

@@ -305,13 +305,6 @@
 2. 解析
 
     ```cpp
-    struct Conf {
-        int a;
-        int b;
-        int c;
-        int d;
-    }
-
     // 读取配置文件
     void GetConf(Conf &conf) {
         char file[128] = "conf.ini";
@@ -327,23 +320,22 @@
         char buffer[256];
         while (fgets(buffer, sizeof(buffer), fp) != NULL) {
             string line = buffer;
-
-            if (line.find_first_not_of(" ") == "#") {
+            size_t pos = line.find_first_not_of(" ");   // 查找第一个非空格字符的位置
+            if (pos != std::string::npos && line[pos] == '#') {
                 continue;  // 跳过注释行
             }
 
-            char ckey[128], cval[128];
+            char a[128];
+            int b;
+            float c;
+            long d;
 
             if (line.find('=') != string::npos) {
-                sscanf(buffer, "%s = %d", ckey, cval);
-                conf_map[ckey] = cval;
+                sscanf(buffer, "%s %d %f %ld", a, &b, &c, &d);
             }
         }
 
         fclose(fp);
-
-        conf.a = conf_map.at("a");
-        conf.b = conf_map.at("b");
     }
     ```
 

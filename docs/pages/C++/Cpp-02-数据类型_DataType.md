@@ -148,6 +148,57 @@
 
     ```
 
+### 1.5. 随机数
+
+1. 随机整数
+
+    ```cpp
+    #include <random>  
+    #include <iostream>  
+    
+    int main() {  
+        std::random_device rd; // 获取随机种子  
+        std::mt19937 gen(rd()); // 使用随机种子初始化随机数引擎  
+        std::uniform_int_distribution<> dis(1, 100); // 定义随机数分布范围  
+    
+        // 生成并打印 10 个随机数  
+        for(int n = 0; n < 10; ++n) {  
+            std::cout << dis(gen) << ' ';  
+        }  
+        std::cout << std::endl;  
+    
+        return 0;  
+    }
+    ```
+
+2. 随机小数
+
+    ```cpp
+    #include <iostream>  
+    #include <random>  
+
+    int main() {  
+        // 获取一个随机设备来用作随机数生成器的种子  
+        std::random_device rd;  
+        // 使用随机设备作为种子初始化一个随机数引擎  
+        std::mt19937 gen(rd());  
+        // 定义一个在 [0.0, 1.0) 范围内均匀分布的随机数分布  
+        std::uniform_real_distribution<> dis(0.0, 1.0);  
+
+        // 生成并打印一个随机小数  
+        double random_float = dis(gen);  
+        std::cout << "Random float: " << random_float << std::endl;  
+
+        // 如果你需要生成多个随机小数，可以放在循环中  
+        for(int i = 0; i < 5; ++i) {  
+            random_float = dis(gen);  
+            std::cout << "Random float: " << random_float << std::endl;  
+        }  
+
+        return 0;  
+    }
+    ```
+
 ## 2. 数组
 
 ### 2.1. 数组定义
@@ -293,6 +344,11 @@ cout << str_list[0] << endl;    // abc
     // strncat（推荐）
     char *strncat(char *dest, const char *src, size_t n);
     strncat(a, b, sizeof(a));
+
+    // sprintf（不推荐，有内存泄露风险）
+    sprintf(a, "%s%s", a, b);
+    // snprintf（推荐）
+    snprintf(a, sizeof(a), "%s%s", a, b);
     ```
 
 3. 拼接
@@ -305,6 +361,8 @@ cout << str_list[0] << endl;    // abc
 4. 拷贝
 
     ```cpp
+    strcpy(c1, c2); // （不推荐，有内存泄露风险）
+    strncpy(c1, c2, sizeof(c1));    // 安全模式
     strncpy(c1, c2+3, 5);   // 截取 c2 第 3 个字符后的 5 个字符到 c1 中
     #include <string.h>
     strcpy(s1, s2)  // 把 s2 拷贝到 s1 中
@@ -390,6 +448,20 @@ cout << str_list[0] << endl;    // abc
     s1.length();    // string
     ```
 
+3. 判断字符串为空
+
+    ```cpp
+    // char
+    if (strlen(c1) == 0)
+    // 或
+    if (c1[0] == '\0')
+
+    // String
+    if (s1.empty())
+    // 或
+    if (s1 == "")
+    ```
+
 ### 4.7. 其他操作
 
 1. 比较
@@ -409,14 +481,24 @@ cout << str_list[0] << endl;    // abc
     ```cpp
     /* c++11 以前没有通用的字符串分割程序 */
     // 字符串分割函数：要分割的字符串 s_in, 分割结果 s_out, 分隔符 delimiter
-    void split(const string &s_in, vector<string> &s_out, const string &delimiter = " ") {
+    void split(const string &s_in, vector<string> &s_out, const string &delimiter = " ")
+    {
         s_out.clear();
-        string::size_type lastPos = s_in.find_first_not_of(delimiter, 0);
-        string::size_type pos = s_in.find_first_of(delimiter, lastPos);
-        while (string::npos != pos || string::npos != lastPos) {
-            s_out.push_back(s_in.substr(lastPos, pos - lastPos));
-            lastPos = s_in.find_first_not_of(delimiter, pos);
-            pos = s_in.find_first_of(delimiter, lastPos);
+        string s = s_in; // 创建一个可修改的副本
+
+        // 去除 s 中的所有空格
+        if (delimiter != " ")
+        {
+            s.erase(std::remove_if(s.begin(), s.end(), ::isspace), s.end());
+        }
+
+        string::size_type lastPos = s.find_first_not_of(delimiter, 0);
+        string::size_type pos = s.find_first_of(delimiter, lastPos);
+        while (string::npos != pos || string::npos != lastPos)
+        {
+            s_out.push_back(s.substr(lastPos, pos - lastPos));
+            lastPos = s.find_first_not_of(delimiter, pos);
+            pos = s.find_first_of(delimiter, lastPos);
         }
     }
     ```
@@ -523,10 +605,12 @@ cout << str_list[0] << endl;    // abc
 
     ```cpp
     // time_t 转 string
-    string time_to_string(const time_t t) {
-        tm *ltm = localtime(&t);
+    string time2string(const time_t t)
+    {
+        tm ltm;
+        localtime_r(&t, &ltm);  // linux
         char c[256];
-        sprintf(c, "%04d-%02d-%02d %02d:%02d:%02d", ltm->tm_year + 1900, ltm->tm_mon + 1, ltm->tm_mday, ltm->tm_hour, ltm->tm_min, ltm->tm_sec);
+        snprintf(c, sizeof(c), "%04d-%02d-%02d %02d:%02d:%02d", ltm.tm_year + 1900, ltm.tm_mon + 1, ltm.tm_mday, ltm.tm_hour, ltm.tm_min, ltm.tm_sec);
         string str = c;
         return str;
     }
@@ -538,6 +622,11 @@ cout << str_list[0] << endl;    // abc
     // 推荐使用 strftime, 注意不要漏掉&
     char t_char[64];
     strftime(t_char, sizeof(t_char), "%Y-%02m-%02d %02H:%02M:%02S", localtime(&time(0)));
+    // 使用 localtime_r
+    tm t_tm;
+    localtime_r(&time(0), &t_tm);
+    strftime(t_char, sizeof(t_char), "%Y-%02m-%02d %02H:%02M:%02S", &t_tm);
+
     
     // time_t 转 char
     char *Time2Char(time_t t) {
@@ -545,7 +634,7 @@ cout << str_list[0] << endl;    // abc
         tm t_tm;
         localtime_r(&t, &t_tm);
 
-        sprintf(t_char, "%04d-%02d-%02d %02d:%02d:%02d", t_tm.tm_year + 1900, t_tm.tm_mon + 1, t_tm.tm_mday, t_tm.tm_hour, t_tm.tm_min, t_tm.tm_sec);
+        snprintf(t_char, sizeof(t_char), "%04d-%02d-%02d %02d:%02d:%02d", t_tm.tm_year + 1900, t_tm.tm_mon + 1, t_tm.tm_mday, t_tm.tm_hour, t_tm.tm_min, t_tm.tm_sec);
 
         return t_char;
     }
@@ -655,9 +744,182 @@ char *c1 = (char*)str1.data();
     int n = (int)('a')
     ```
 
-## 7. 修饰符
+## 7. json
 
-### 7.1. extern
+### 7.1. json.h 库
+
+1. 头文件 `json/json.h`
+2. 动态库 `-ljson`
+
+### 7.2. json 构建
+
+1. c++ 构建 json
+
+    ```cpp
+    Json::Value jsonObject;
+    jsonObject["name"] = name;
+    jsonObject["value"] = value;
+
+    Json::StyledWriter writer;
+    string json_str = writer.write(jsonObject);
+    ```
+
+2. string 转 json
+
+    ```cpp
+    #include "json/json.h"
+
+    using namespace json;
+
+    int main() {
+        string json_str = R"({"name": "John", "age": 30, "city": "New York"})";
+        Value j = parse(json_str);  // string 转 json
+        string name = j["name"].asString();
+        int age = j["age"].asInt();
+        string city = j["city"].asString();
+        cout << "name: " << name << endl;
+        cout << "age: " << age << endl;
+        cout << "city: " << city << endl;
+        return 0;
+    }
+
+    // 输出
+    // name: John
+    // age: 30
+    // city: New York
+    ```
+
+### 7.3. json 解析
+
+1. c++ 解析 json
+
+    ```cpp
+    #include "json/json.h"
+
+    using namespace json;
+
+    int main() {
+        string json_str = R"({"name": "John", "age": 30, "city": "New York"})";
+        Value j;
+        Reader reader;
+        bool parsingSuccessful = reader.parse(json_str, j);
+        if (!parsingSuccessful) {
+            cout << "Failed to parse JSON" << endl;
+            return 1;
+        }
+        string name = j["name"].asString();
+        int age = j["age"].asInt();
+        string city = j["city"].asString();
+        cout << "name: " << name << endl;
+        cout << "age: " << age << endl;
+        cout << "city: " << city << endl;
+        return 0;
+    }
+
+    // 输出
+    // name: John
+    // age: 30
+    // city: New York
+    ```
+
+### 7.4. json 遍历
+
+1. 遍历所有键值对
+
+    ```cpp
+    Json::Value root;
+    if (!reader.parse(json_str, root))
+    {
+        printr("Json parse error: %s", reader.getFormattedErrorMessages().c_str());
+        return;
+    }
+
+    for (Json::ValueConstIterator it = root.begin(); it != root.end(); ++it)
+    {
+        const std::string key = it.key().asString();
+        const Json::Value& value = *it;
+        json_map[key] = value.asString();
+        printf("    key = %s, value = %s\n", key.c_str(), value.asString().c_str());
+    }
+    ```
+
+### 7.5. Json 转换
+
+1. string 转 json 转 map
+
+    ```cpp
+    // 递归函数
+    void Json2Map(const Json::Value& root, map<string, string>& json_map)
+    {
+        for (Json::ValueConstIterator it = root.begin(); it != root.end(); ++it)
+        {
+            string key = it.key().asString();
+            const Json::Value& value = *it;
+
+            switch (value.type())
+            {
+            case Json::ValueType::objectValue:  // 针对嵌套结构
+                Json2Map(&value, json_map);
+                break;
+            case Json::ValueType::stringValue:  // 针对字符串
+                json_map[key] = value.asString();
+                printf("    key = %s, value = %s\n", key.c_str(), value.asString().c_str());
+                break;
+            case Json::ValueType::intValue:  // 整型
+                json_map[key] = to_string(value.asInt());
+                printf("    key = %s, value = %d\n", key.c_str(), value.asInt());
+                break;
+            case Json::ValueType::realValue:  // 浮点型
+                json_map[key] = to_string(value.asDouble());
+                printf("    key = %s, value = %f\n", key.c_str(), value.asDouble());
+                break;
+            case Json::ValueType::arrayValue:
+            {
+                string temp_str;
+                for (int i = 0; i < value.size(); i++)
+                {
+                    temp_str += value[i].asString();
+                    temp_str += ",";
+                }
+                if (!temp_str.empty())
+                {
+                    temp_str = temp_str.substr(0, temp_str.size() - 1);
+                }
+                json_map.insert(pair<string, string>(key, temp_str));
+                printf("    key = %s, value = %s\n", key.c_str(), temp_str.c_str());
+                break;
+            }
+            default:
+                cout << "Value has an unknown or unsupported type. value = " << value << endl;
+                break;
+            }
+        }
+    }
+
+    // 字符串 json 转 map
+    void JsonStr2Map(const string& json_str, map<string, string>& json_map)
+    {
+        json_map.clear();
+        if (json_str.empty()) return;
+
+        printy("\nreadStrJson: json_str = %s", json_str.c_str());
+
+        Json::Reader reader;
+        Json::Value root;
+        if (!reader.parse(json_str, root))
+        {
+            printr("    Json parse error: %s", reader.getFormattedErrorMessages().c_str());
+            return;
+        }
+
+        // cout << root.toStyledString() << endl;
+        Json2Map(root, json_map);
+    }
+    ```
+
+## 8. 修饰符
+
+### 8.1. extern
 
 1. 声明 extern 关键字的全局变量和函数可以使得它们能够跨文件被访问
 2. extern "C": 在 C++中使用 C 语言
@@ -669,6 +931,6 @@ char *c1 = (char*)str1.data();
     }
     ```
 
-### 7.2. const
+### 8.2. const
 
-### 7.3. static
+### 8.3. static

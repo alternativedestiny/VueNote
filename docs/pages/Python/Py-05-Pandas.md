@@ -395,7 +395,7 @@
 
     ```
 
-4. 条件筛选数据
+4. 条件筛选数据（注意筛选后索引不全，需要使用 reset_index 重新创建索引）
 
     ```python
     # 布尔索引
@@ -662,27 +662,28 @@
 
 2. 读取设置，[官方文档🔗](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_csv.html)
 
-    | 常用关键字                | 功能                                                                         |
-    | ------------------------- | ---------------------------------------------------------------------------- |
-    | chunksize=4               | 每 4 行数据为一组                                                            |
-    | comment='<'               | 如果行首字符为`<`, 则跳过该行                                                |
-    | delim_whitespacebool=True | 将单个或多个空格视为分隔符，等同于 `sep='\s+'` , 默认 False                  |
-    | dtype = {'col' : str}     | 修改 col 类型到 str                                                          |
-    | engine='python'           | 默认'c'，c 更快，python 功能更完善                                           |
-    | false_value=["no"]        | no 被认为 False                                                              |
-    | hearder=0                 | 默认第 0 行为 header, 没有则设为 None                                        |
-    | index_col=False           | 目录列，'False'表示没有目录                                                  |
-    | MultiIndex                | 支持双列目录                                                                 |
-    | na_values=[5]             | 5 和 5.0 会被认为是 NaN                                                      |
-    | na_valuede=["Na","0"]     | Na 和 0 会被认为是 NaN                                                       |
-    | nrows=num                 | 读取的行数                                                                   |
-    | parse_dates=['tm']        | 将'tm'列读取成 datetime 格式，也可以用列号                                   |
-    | sep=':'                   | 分隔符，支持`':'`等符号，默认为`','`，多空格或 Tab 用`'\\s+'`, 多种分隔符用` | `隔开 |
-    | skiprows=[0,3]            | 跳过第 0 行和第 3 行，批量跳过 0-3 行：skiprows=range[0,3]                   |
-    | skipfooter=2              | 跳过最后两行，只支持 int 型，默认 0                                          |
-    | skip_blank_lines=True     | 是否跳过空行，默认 True                                                      |
-    | true_values=["yes"]       | yes 被认为 True                                                              |
-    | usecols=['col1', 'col2']  | 选择要读取的列，列名列号都可以                                               |
+    | 常用关键字                | 功能                                                                                  |
+    | ------------------------- | ------------------------------------------------------------------------------------- |
+    | chunksize=4               | 每 4 行数据为一组                                                                     |
+    | comment='<'               | 如果行首字符为`<`, 则跳过该行                                                         |
+    | delim_whitespacebool=True | 将单个或多个空格视为分隔符，等同于 `sep='\s+'` , 默认 False                           |
+    | dtype = {'col' : str}     | 修改 col 类型到 str                                                                   |
+    | engine='python'           | 默认'c'，c 更快，python 功能更完善                                                    |
+    | false_value=["no"]        | no 被认为 False                                                                       |
+    | hearder=0                 | 默认第 0 行为 header, 没有则设为 None                                                 |
+    | index_col=False           | 目录列，'False'表示没有目录                                                           |
+    | MultiIndex                | 支持双列目录                                                                          |
+    | na_values=[5]             | 5 和 5.0 会被认为是 NaN                                                               |
+    | na_valuede=["Na","0"]     | Na 和 0 会被认为是 NaN                                                                |
+    | nrows=num                 | 读取的行数                                                                            |
+    | parse_dates=['tm']        | 将'tm'列读取成 datetime 格式，也可以用列号                                            |
+    | sep=':'                   | 分隔符，支持`':'`等符号，默认为`','`，多空格或 Tab 用`'\\s+'`, 多种分隔符用` \| `隔开 |
+    | skiprows=[0,3]            | 跳过第 0 行和第 3 行，批量跳过 0-3 行：skiprows=range[0,3]                            |
+    | skipfooter=2              | 跳过最后两行，只支持 int 型，默认 0                                                   |
+    | skip_blank_lines=True     | 是否跳过空行，默认 True                                                               |
+    | true_values=["yes"]       | yes 被认为 True                                                                       |
+    | usecols=['col1', 'col2']  | 选择要读取的列，列名列号都可以                                                        |
+    | skipinitialspace=True     | 忽略 csv 文件中的空格                                                                 |
 
 3. 使用设置
 
