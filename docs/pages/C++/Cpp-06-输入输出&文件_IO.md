@@ -41,12 +41,14 @@
 
 2. 常用变量输出方法
 
-    | 符号 | 变量                | 说明   |
-    | ---- | ------------------- | ------ |
-    | %d   | int                 | 整型   |
-    | %ld  | long                | 长整型 |
-    | %f   | float               | 浮点   |
-    | %s   | char/string.c_str() | 字符   |
+    | 符号 | 变量                 | 说明                                                                  |
+    | ---- | -------------------- | --------------------------------------------------------------------- |
+    | %d   | int                  | 整型                                                                  |
+    | %ld  | long                 | 长整型                                                                |
+    | %f   | float                | 浮点                                                                  |
+    | %e   | float                | 浮点（科学计数法）                                                    |
+    | %s   | char/string.c_str()  | 字符                                                                  |
+    | %*s  | printf("%*s", 10, s) | *表示用后面的形参代替位置，实现动态格式输出，等效于 printf("%10s", s) |
 
 3. 数值精度
 4. 对齐方法
@@ -446,24 +448,46 @@
     ```
 
 2. sscanf 从字符串中输入，参考 [C 语言函数 sscanf() 的用法🔗](https://www.cnblogs.com/lyq105/archive/2009/11/28/1612677.html)
+    1. 示例
 
-    ```cpp
-    #include <stdio.h>
+        ```cpp
+        #include <stdio.h>
 
-    using namespace std;
+        using namespace std;
 
-    int main(int argc, char const *argv[])
-    {
-        char str[] = "pi = 3.14";
-        char variable[10];
-        float num;
-        // 成功则返回参数数目，失败则返回-1，错误原因存于 errno 中
-        sscanf(str, "%s = %f", variable, num);
-        cout << variable << endl; 
-        cout << num << endl; 
-        return 0;
-    }
-    ```
+        int main(int argc, char const *argv[])
+        {
+            char str[] = "pi = 3.14";
+            char variable[10];
+            float num;
+            // 成功则返回参数数目，失败则返回-1，错误原因存于 errno 中
+            sscanf(str, "%s = %f", &variable, &num);
+            cout << variable << endl; 
+            cout << num << endl; 
+            return 0;
+        }
+        ```
+
+    2. sscanf 中带 `%*` 表示忽略（跳过），与输出（printf）中不同
+
+        ```cpp
+        int a, b;
+        char v[10];
+        char c[] = "123 abc 456";
+        sscanf(c, "%d %*s %d", &a, &b); // 空格分隔符可以，其他不行
+        printf("a=%d, b=%d\n", a, b);
+        ```
+
+        ```cpp
+        // 解析 csv 字符串可以用下面的类型
+        char line[] = "John,25,Engineer,New York";
+        char name[20], job[20], city[20];
+        int age;
+        // 解析逗号分隔的 4 个字段
+        if (sscanf(line, "%19[^,],%d,%19[^,],%19[^,]", name, &age, job, city) == 4) {
+            printf("Name: %s\nAge: %d\nJob: %s\nCity: %s\n", name, age, job, city);
+        }
+        ```
 
 3. fscanf 从文件中输入，遇到空格和换行结束
 

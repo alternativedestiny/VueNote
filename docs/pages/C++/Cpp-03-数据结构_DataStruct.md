@@ -535,9 +535,15 @@
 - [参考链接 1🔗](https://blog.csdn.net/duan19920101/article/details/50617190)
 - [参考链接 2🔗](https://www.runoob.com/w3cnote/cpp-vector-container-analysis.html)
 
-## 4. 映射 Map
+## 4. 容器 Set
 
-### 4.1. Map 基础使用
+### 4.1. Set 特性
+
+1. Set 它存储了一组唯一的元素，并按照一定的顺序进行排序。
+
+## 5. 映射 Map
+
+### 5.1. Map 基础使用
 
 1. Map：map 是一类关联式容器。它的特点是增加和删除节点对迭代器的影响很小，除了那个操作节点，对其他的节点都没有什么影响。对于迭代器来说，可以修改实值，而不能修改 key。
 2. Map 使用
@@ -646,7 +652,7 @@
 - [c++ STL hashmap🔗](https://blog.csdn.net/u010025211/article/details/46653519)
 - [散列表类的 C++实现（探测散列表）🔗](https://blog.csdn.net/Linux_ever/article/details/51143042)
 
-### 4.2. Map 含结构体使用
+### 5.2. Map 含结构体使用
 
 1. Map 创建
 
@@ -658,7 +664,7 @@
     map<A, vector<B> > struct_map;
     ```
 
-## 5. 哈希/散列 HashTable/HashMap
+## 6. 哈希/散列 HashTable/HashMap
 
 1. 哈希表 hashmap
    1. 优点：大大减少数据存储和查询时间；缺点：消耗较多内存
@@ -697,7 +703,7 @@
     unordered_map<int, int> hashMap;
     ```
 
-## 6. 树 Tree
+## 7. 树 Tree
 
 1. 树是一种抽象数据类型（ADT）或是实现这种抽象数据类型的数据结构，用来模拟具有树状结构性质的数据集合。它是由 n（n>0）个有限节点组成一个具有层次关系的集合
    - 每个节点都只有有限个子节点或无子节点；
@@ -783,7 +789,7 @@
     }
     ```
 
-## 7. 堆&栈 Heap&Stack
+## 8. 堆&栈 Heap&Stack
 
 1. 特点：堆，FIFO；栈 FILO。
 2. 操作

@@ -182,6 +182,53 @@
     runopf(mpc);
     ```
 
+5. 修改潮流计算配置
+
+    ```matlab
+    % 清除工作空间和命令窗口
+    clear; clc; close all;
+
+    % 添加 Matpower 路径（如果尚未添加，请取消下一行的注释并设置正确路径）
+    % addpath('你的 Matpower 路径');
+
+    % 载入 IEEE 33 节点测试案例
+    mpc = loadcase('case33bw'); % 确保 case33bw.m 在 MATLAB 搜索路径中
+
+    % 设置潮流计算选项
+    mpopt = mpoption; % 获取默认选项
+    mpopt.out.all = 1; % 显示详细输出结果
+    mpopt.pf.tol = 1e-8; % 设置收敛容差
+    mpopt.pf.nr.max_it = 50; % 设置牛顿-拉夫逊法的最大迭代次数
+    mpopt.alg = 'NR';   % 牛拉法
+    mpopt.verbose = 1;  % 启用详细输出
+    mpopt.pf.print = 1; % 打印迭代信息
+
+    % 执行潮流计算
+    results = runpf(mpc, mpopt);
+    converged = results.success;    % 是否收敛
+    iterations = results.iterations;  % 总迭代次数
+
+    % 提取并显示关键结果
+    % 节点电压幅值和相角（以节点 1 为基准，单位：p.u. 和度）
+    V_magnitude = results.bus(:, 8); % 电压幅值
+    V_angle_deg = results.bus(:, 9); % 电压相角（度）
+    % 线路潮流（有功功率 MW，无功功率 MVar）
+    line_flows = results.branch(:, 14:16); % PF, QF, PT, QT 等，具体顺序请参考 Matpower 文档
+
+    % 绘制节点电压分布图
+    figure;
+    plot(1:length(V_magnitude), V_magnitude, 'bo-', 'LineWidth', 1.5, 'MarkerSize', 6, 'MarkerFaceColor', 'b');
+    grid on;
+    xlabel('节点编号');
+    ylabel('电压幅值 (p.u.)');
+    title('IEEE 33 节点系统潮流计算 - 节点电压分布');
+    set(gca, 'FontSize', 10);
+    xlim([1, length(V_magnitude)]);
+
+    % 注意：更详细的结果分析（如线路功率、损耗、节点注入功率等）可从 results 结构体中提取。
+    % 请参考 Matpower 手册了解 results 结构体的详细字段含义。
+    ```
+
 ### 2.3. 数据说明
 
 1. 数据文件在`matpower7.1/data`路径下，以`case33bw`数据为例

@@ -2,7 +2,7 @@ const fs = require('fs');
 
 function getSideBar(folder) {
     // 只能用绝对路径
-    path = 'D:/lg_project/VueNote/docs/pages/' + folder + '/';
+    path = 'D:/Projects/VueNote/docs/pages/' + folder + '/';
     let file_list = fs.readdirSync(path);
     for (let i = 0; i < file_list.length; i++) {
         file_list[i] = file_list[i].slice(0, -3);
@@ -11,7 +11,7 @@ function getSideBar(folder) {
 }
 
 function getNav(folder) {
-    path = 'D:/lg_project/VueNote/docs/pages/' + folder + '/';
+    path = 'D:/Projects/VueNote/docs/pages/' + folder + '/';
     let file_list = fs.readdirSync(path);
     let nav_text = [];
     for (let i = 0; i < file_list.length; i++) {

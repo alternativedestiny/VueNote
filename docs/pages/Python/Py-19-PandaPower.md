@@ -13,6 +13,7 @@
     ```
 
 4. [官方文档🔗](http://www.pandapower.org/start/)
+5. [官方文档标准算例🔗](https://pandapower.readthedocs.io/en/latest/networks.html)
 
 ## 2. 使用方法
 
@@ -35,6 +36,25 @@
     ```
 
     ![图 1](../images/2022-12-17_38.png)  
+
+2. 测试用例（case33bw 算例）
+
+    ```python
+    import pandapower as pp
+    import pandapower.networks as nw
+    import pandapower.plotting as plt
+
+    net = nw.case33bw()
+    # plt.simple_plot(net, plot_loads=True, plot_gens=True)  # 绘制节点图
+    # print(net.bus)
+    # print(net.load)
+    # print(net.line)
+
+    pp.runpp(net, verbose = 1)  # 计算潮流
+
+    print(net.res_bus)
+    # gen = net.res_gen
+    ```
 
 ## 3. 数据说明
 
